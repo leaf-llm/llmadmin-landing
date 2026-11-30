@@ -12,6 +12,16 @@ export const metadata: Metadata = {
 
 const POSTS = [
   {
+    slug: "render-deploy",
+    title: "把模型网关搬到 Render 上",
+    excerpt:
+      "同一个仓库，除了桌面端也能作为网页服务运行：一份 render.yaml 把 LLM Admin 从 localhost 搬到 Render，换来一个可分享的 https 入口，也把免费模板的边界讲在明面上。",
+    date: "2026-11-30",
+    dateLabel: "2026 年 11 月 30 日",
+    readTime: "5 分钟",
+    tags: ["LLM Admin", "Render", "部署", "模型网关"],
+  },
+  {
     slug: "claude-code-backdoor",
     title:
       "Claude Code 隐藏后门曝光：XOR 混淆 + 隐写术监控用户 - 原理分析与解决方案",
