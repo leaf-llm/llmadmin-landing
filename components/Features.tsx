@@ -27,7 +27,7 @@ export default function Features() {
               <MdHub className="w-6 h-6" />
             </div>
             <h3 className="text-xl font-semibold text-[#151c27] mb-3">统一接口</h3>
-            <p className="text-[#5c5f5e]">文本生成、图像生成等能力一手掌控，告别多平台切换。</p>
+            <p className="text-[#5c5f5e]">文本生成能力一手掌控，告别多平台切换。</p>
           </div>
 
           <div className="bg-white p-8 rounded-2xl border border-[#72796e]/5 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-transform duration-300 hover:border-[#2d5a27]/20 hover:shadow-xl">
