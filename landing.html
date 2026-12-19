@@ -221,10 +221,10 @@
 <!-- Feature 2 -->
 <div class="bg-surface-container-lowest p-8 rounded-2xl border border-outline/5 soft-shadow hover:-translate-y-1 transition-transform duration-300 hover:border-primary-container/20 hover:shadow-xl">
 <div class="w-12 h-12 bg-primary-container/5 text-primary-container rounded-xl flex items-center justify-center mb-6">
-<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">hub</span>
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">alt_route</span>
 </div>
-<h3 class="font-headline-md text-headline-md mb-3">统一接口</h3>
-<p class="font-body-md text-body-md text-secondary">文本生成能力一手掌控，告别多平台切换。</p>
+<h3 class="font-headline-md text-headline-md mb-3">智能路由</h3>
+<p class="font-body-md text-body-md text-secondary">设计模型规划、实现模型执行，按任务自动分工并在失败时升级修订。</p>
 </div>
 <!-- Feature 3 -->
 <div class="bg-surface-container-lowest p-8 rounded-2xl border border-outline/5 soft-shadow hover:-translate-y-1 transition-transform duration-300 hover:border-primary-container/20 hover:shadow-xl">
@@ -416,6 +416,15 @@
 </summary>
 <div class="px-6 pb-6 text-secondary font-body-md">
         将模型添加到路由中，可设置主模型与次模型。主模型成功则立即返回，否则按顺序依次请求下一个；次模型随机请求，失败无重试，确保高可用与负载均衡。
+      </div>
+</details>
+<details class="group bg-surface-container-lowest border border-outline/5 rounded-2xl soft-shadow transition-all duration-300">
+<summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+<span class="font-headline-md text-body-lg font-semibold text-on-background">智能路由的规则是怎样的？</span>
+<span class="material-symbols-outlined text-primary-container transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-secondary font-body-md">
+        智能路由可为每个方案配置设计模型、实现模型和可选的分类判定模型。客户端通过 X-LLMADMIN-TASK-MODE 选择 design / implement / smart：design 由设计模型规划，implement 由实现模型执行，smart 会在需要时自动生成执行计划并交给实现模型，连续失败达到设定次数后升级回设计模型修订计划；分类模型用于模糊请求的阶段判断，未配置或分类失败时自动回退内置规则。
       </div>
 </details>
 </div>
