@@ -1,6 +1,6 @@
 "use client";
 
-import { MdApi, MdTableChart, MdAltRoute, MdRoute, MdHub, MdSecurity, MdDashboard, MdKey, MdBarChart } from "react-icons/md";
+import { MdApi, MdTableChart, MdAltRoute, MdRoute, MdSecurity, MdDashboard, MdKey, MdBarChart } from "react-icons/md";
 
 export default function Features() {
   return (
@@ -24,10 +24,10 @@ export default function Features() {
 
           <div className="bg-white p-8 rounded-2xl border border-[#72796e]/5 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-transform duration-300 hover:border-[#2d5a27]/20 hover:shadow-xl">
             <div className="w-12 h-12 bg-[#2d5a27]/5 text-[#2d5a27] rounded-xl flex items-center justify-center mb-6">
-              <MdHub className="w-6 h-6" />
+              <MdAltRoute className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-semibold text-[#151c27] mb-3">统一接口</h3>
-            <p className="text-[#5c5f5e]">文本生成、图像生成等能力一手掌控，告别多平台切换。</p>
+            <h3 className="text-xl font-semibold text-[#151c27] mb-3">智能路由</h3>
+            <p className="text-[#5c5f5e]">设计模型规划、实现模型执行，按任务自动分工并在失败时升级修订。</p>
           </div>
 
           <div className="bg-white p-8 rounded-2xl border border-[#72796e]/5 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.04)] hover:-translate-y-1 transition-transform duration-300 hover:border-[#2d5a27]/20 hover:shadow-xl">

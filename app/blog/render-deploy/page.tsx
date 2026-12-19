@@ -235,7 +235,7 @@ export default function RenderDeploy() {
             ，用量统计也落在容器里。Render 重启服务、重新部署，或者免费实例从休眠中醒来，这个文件都可能不在。模板给你的是“几分钟能跑起来”，不是“放着不用管”。
           </p>
           <p className="text-[#151c27]/80 leading-relaxed">
-            自己用，这个代价可以接受：重启后重新填一遍，或者先在设置里导出配置，冷启动后再导入。导出文件里带着供应商的密钥，要按密钥保管。真要长期跑，把{" "}
+            自己用，这个代价可以接受：重启后重新填一遍；也可以备份容器里的配置，或者直接备份数据库。真要长期跑，把{" "}
             <code className="bg-[#f0f0f0] text-[#333] px-1.5 py-0.5 rounded text-sm font-mono">
               CONFIG_STORE
             </code>{" "}
