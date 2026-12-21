@@ -1,3 +1,7 @@
+# v1.0.2 (2026-12-21)
+新增: 支持 OpenCode 供应商接入（OpenCode Go），自动生成/透传 x-opencode-session，并修复测试连接默认 Base URL
+优化: 发布流程支持 Microsoft Store MSIX 安装包打包
+
 # v1.0.1 (2026-12-19)
 优化: 固定 Bun 构建版本，减小桌面端安装包体积
 
