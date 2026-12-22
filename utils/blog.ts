@@ -9,7 +9,6 @@ export type BlogPost = {
   dateLabel: string;
   readTime: string;
   tags: string[];
-  cover?: string;
   source: "static" | "markdown";
 };
 
@@ -237,7 +236,6 @@ function readMarkdownPosts(): BlogPostDetail[] {
     const tags = asTags(data.tags);
     const readTime =
       asString(data.readTime) || estimateReadTime(content);
-    const cover = asString(data.cover) || undefined;
     // The page renders the title from frontmatter, so drop a duplicate leading
     // Markdown H1 when authors also include the title inside the body.
     const body = content.replace(/^#\s+.*(?:\n+|$)/, "").trim();
@@ -249,7 +247,6 @@ function readMarkdownPosts(): BlogPostDetail[] {
       dateLabel: formatDateLabel(date),
       readTime,
       tags,
-      cover,
       source: "markdown",
       content: body || content,
     });

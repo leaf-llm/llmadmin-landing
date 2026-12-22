@@ -3,7 +3,6 @@ title: "LLM Admin 智能路由：强模型设计，便宜模型执行"
 description: "从一次请求里的规划与执行分工说起，平实说明智能路由能做什么、三套方案解决什么管理问题，以及启用前要核对的开销与边界。"
 date: "2026-12-22"
 tags: ["智能路由", "大模型网关", "LLM Admin"]
-cover: "/blog/llm-admin-smart-routing-cover.svg"
 ---
 
 # LLM Admin 智能路由：强模型设计，便宜模型执行

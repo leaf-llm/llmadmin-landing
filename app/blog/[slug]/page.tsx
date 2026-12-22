@@ -25,11 +25,6 @@ export async function generateMetadata({
   const post = getMarkdownPost(slug);
   if (!post) return {};
   const title = `${post.title} - LLM Admin`;
-  const socialImage = post.cover
-    ? post.cover.startsWith("http")
-      ? post.cover
-      : `https://llmadmin.dev${post.cover}`
-    : "/og-image.png";
   return {
     title,
     description: post.excerpt,
@@ -55,9 +50,9 @@ export async function generateMetadata({
       siteName: "LLM Admin",
       images: [
         {
-          url: socialImage,
+          url: "/og-image.png",
           width: 1200,
-          height: 675,
+          height: 630,
           alt: post.title,
         },
       ],
@@ -70,7 +65,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description: post.excerpt,
-      images: [socialImage],
+      images: ["/og-image.png"],
     },
   };
 }
@@ -83,12 +78,6 @@ export default async function MarkdownBlogPostPage({
   const { slug } = await params;
   const post = getMarkdownPost(slug);
   if (!post) notFound();
-
-  const socialImage = post.cover
-    ? post.cover.startsWith("http")
-      ? post.cover
-      : `https://llmadmin.dev${post.cover}`
-    : "https://llmadmin.dev/og-image.png";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -122,7 +111,7 @@ export default async function MarkdownBlogPostPage({
       "@type": "WebPage",
       "@id": `https://llmadmin.dev/blog/${post.slug}`,
     },
-    image: socialImage,
+    image: "https://llmadmin.dev/og-image.png",
   };
 
   return (
@@ -161,14 +150,6 @@ export default async function MarkdownBlogPostPage({
         </header>
 
         <div className="w-full h-px bg-[#72796e]/10 mb-10" />
-
-        {post.cover && (
-          <img
-            src={post.cover}
-            alt={post.title}
-            className="w-full rounded-2xl border border-[#72796e]/10 mb-10"
-          />
-        )}
 
         <MarkdownContent content={post.content} />
       </article>
