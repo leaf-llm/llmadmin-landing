@@ -18,6 +18,7 @@ description: "列表页显示的摘要（可选，不填会自动截取正文）
 date: "2026-12-21"
 tags: ["LLM Admin", "教程", "部署"]
 readTime: "5 分钟"
+cover: "/blog/my-cover.png" # 可选，列表封面与分享图
 slug: "optional-custom-slug"
 draft: false
 ---
@@ -29,6 +30,8 @@ draft: false
 - `date`：建议必填，格式 `YYYY-MM-DD`；不填会使用文件修改日期
 - `tags`：支持 `["a", "b"]` 或 `a, b` 或 YAML 多行 `-` 列表
 - `readTime`：可选，不填会按中文字数和英文词数估算
+- `cover`：可选，封面/分享图路径（放 `public/blog/` 后用 `/blog/...`）
+- `summary`：可选，`description` 的别名
 - `slug`：可选；如果填写会覆盖文件名
 - `draft: true`：跳过该文章不构建
 

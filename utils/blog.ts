@@ -9,6 +9,7 @@ export type BlogPost = {
   dateLabel: string;
   readTime: string;
   tags: string[];
+  cover?: string;
   source: "static" | "markdown";
 };
 
@@ -231,10 +232,15 @@ function readMarkdownPosts(): BlogPostDetail[] {
     const excerpt =
       asString(data.excerpt) ||
       asString(data.description) ||
+      asString(data.summary) ||
       deriveExcerpt(content);
     const tags = asTags(data.tags);
     const readTime =
       asString(data.readTime) || estimateReadTime(content);
+    const cover = asString(data.cover) || undefined;
+    // The page renders the title from frontmatter, so drop a duplicate leading
+    // Markdown H1 when authors also include the title inside the body.
+    const body = content.replace(/^#\s+.*(?:\n+|$)/, "").trim();
     posts.push({
       slug,
       title,
@@ -243,8 +249,9 @@ function readMarkdownPosts(): BlogPostDetail[] {
       dateLabel: formatDateLabel(date),
       readTime,
       tags,
+      cover,
       source: "markdown",
-      content,
+      content: body || content,
     });
     seen.add(slug);
   }

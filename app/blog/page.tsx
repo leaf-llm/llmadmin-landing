@@ -27,6 +27,14 @@ export default function Blog() {
               href={`/blog/${post.slug}`}
               className="block bg-white border border-[#72796e]/10 rounded-2xl p-6 md:p-8 soft-shadow hover:-translate-y-1 transition-transform duration-300 hover:border-[#2d5a27]/20 hover:shadow-xl"
             >
+              {post.cover && (
+                <img
+                  src={post.cover}
+                  alt={post.title}
+                  className="w-full aspect-[16/9] object-cover rounded-xl mb-5 border border-[#72796e]/10"
+                  loading="lazy"
+                />
+              )}
               <div className="flex items-center gap-3 mb-3 flex-wrap">
                 <time
                   dateTime={post.date}
