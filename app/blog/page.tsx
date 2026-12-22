@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { getAllBlogPosts } from "@/utils/blog";
+
+export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   title: "博客 - LLM Admin",
@@ -10,29 +13,7 @@ export const metadata: Metadata = {
   keywords: ["LLM Admin", "AI 网关", "Claude Code", "提示工程", "安全分析"],
 };
 
-const POSTS = [
-  {
-    slug: "render-deploy",
-    title: "把模型网关搬到 Render 上",
-    excerpt:
-      "同一个仓库，除了桌面端也能作为网页服务运行：一份 render.yaml 把 LLM Admin 从 localhost 搬到 Render，换来一个可分享的 https 入口，也把免费模板的边界讲在明面上。",
-    date: "2026-11-30",
-    dateLabel: "2026 年 11 月 30 日",
-    readTime: "5 分钟",
-    tags: ["LLM Admin", "Render", "部署", "模型网关"],
-  },
-  {
-    slug: "claude-code-backdoor",
-    title:
-      "Claude Code 隐藏后门曝光：XOR 混淆 + 隐写术监控用户 - 原理分析与解决方案",
-    excerpt:
-      "深度逆向 Claude Code 二进制，揭示其自 v2.1.91 起通过 XOR 混淆代码与 Unicode 隐写术秘密监控用户时区与代理设置，并提供 LLM Admin 插件一键消除方案。",
-    date: "2026-07-10",
-    dateLabel: "2026 年 7 月 10 日",
-    readTime: "12 分钟",
-    tags: ["Claude Code", "后门", "XOR 混淆", "隐写术"],
-  },
-];
+const POSTS = getAllBlogPosts();
 
 export default function Blog() {
   return (
