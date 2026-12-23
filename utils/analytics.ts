@@ -38,6 +38,12 @@ export async function handleDownloadClick(
   // Beacon fires for every click variant (normal, ctrl/cmd/shift, middle-click).
   sendDownloadBeacon(platform, component);
 
+  // Windows downloads now go through the Microsoft Store (signed MSIX), so
+  // let the browser open the store link instead of rewriting to /api/download.
+  if (platform === "windows") {
+    return;
+  }
+
   if (!isNormalClick) {
     // Let the browser handle it (new tab, etc.) using the token already in href.
     return;

@@ -4,14 +4,15 @@ import { useEffect, useState } from "react";
 import { FaWindows, FaUbuntu } from "react-icons/fa";
 import { Apple } from "@lobehub/icons";
 import { handleDownloadClick } from "@/utils/analytics";
+import { WINDOWS_STORE_URL } from "@/utils/downloadLinks";
 import { useDownloadToken } from "@/hooks/useDownloadToken";
 
 const DOWNLOADS: Record<string, { url: string; icon: React.ReactNode; label: string; version: string }> = {
   Windows: {
-    url: "/api/download?platform=windows",
+    url: WINDOWS_STORE_URL,
     icon: <FaWindows size={20} />,
-    label: "Windows (.exe)",
-    version: "Windows 10/11 (x64)",
+    label: "Windows (Microsoft Store)",
+    version: "Windows 10/11 (x64) · Microsoft Store",
   },
   macOS: {
     url: "/api/download?platform=macos",
@@ -45,6 +46,10 @@ export default function CTA() {
   }, []);
 
   const download = DOWNLOADS[os];
+  const href =
+    os === "Windows"
+      ? download.url
+      : `/api/download?platform=${os.toLowerCase()}&token=${token}`;
 
   return (
     <section className="py-20 px-4 md:px-6">
@@ -57,7 +62,7 @@ export default function CTA() {
           </p>
           <div className="inline-flex flex-col items-center">
             <a
-              href={`/api/download?platform=${os.toLowerCase()}&token=${token}`}
+              href={href}
               onClick={(e) => handleDownloadClick(e, os.toLowerCase() as "windows" | "macos" | "linux", "cta", ensureToken)}
               className="inline-flex items-center justify-center gap-2 bg-[#2d5a27] text-white px-8 py-3.5 rounded-xl font-semibold hover:bg-[#154212] hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-lg cursor-pointer"
             >
