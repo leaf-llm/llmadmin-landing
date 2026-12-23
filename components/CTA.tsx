@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FaWindows, FaUbuntu } from "react-icons/fa";
+import { FaUbuntu } from "react-icons/fa";
 import { Apple } from "@lobehub/icons";
 import { handleDownloadClick } from "@/utils/analytics";
 import { WINDOWS_STORE_URL } from "@/utils/downloadLinks";
+import MicrosoftStoreIcon from "@/components/MicrosoftStoreIcon";
 import { useDownloadToken } from "@/hooks/useDownloadToken";
 
 const DOWNLOADS: Record<string, { url: string; icon: React.ReactNode; label: string; version: string }> = {
   Windows: {
     url: WINDOWS_STORE_URL,
-    icon: <FaWindows size={20} />,
+    icon: <MicrosoftStoreIcon size={20} />,
     label: "Windows (Microsoft Store)",
     version: "Windows 10/11 (x64) · Microsoft Store",
   },
