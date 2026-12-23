@@ -13,7 +13,7 @@ const DOWNLOADS: Record<string, { url: string; icon: React.ReactNode; label: str
     url: WINDOWS_STORE_URL,
     icon: <MicrosoftStoreIcon size={20} />,
     label: "Windows (Microsoft Store)",
-    version: "Windows 10/11 (x64) · Microsoft Store",
+    version: "Windows 10/11 (x64)",
   },
   macOS: {
     url: "/api/download?platform=macos",
