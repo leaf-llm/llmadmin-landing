@@ -1,6 +1,69 @@
 interface Env {
   LOGFLARE_API_KEY?: string;
   LOGFLARE_SOURCE_ID?: string;
+  // Shared with the demo stats reader: events live on `demo:day:<date>`.
+  DEMO_KV?: KVNamespace;
+  DOWNLOAD_KV?: KVNamespace;
+}
+
+const DAY_TTL_SECONDS = 60 * 60 * 24 * 400;
+
+type DayStats = {
+  events: Record<string, number>;
+  requests: {
+    total: number;
+    ok: number;
+    client_error: number;
+    server_error: number;
+    ms_total: number;
+    ms_count: number;
+  };
+  updatedAt: string;
+};
+
+function emptyDay(): DayStats {
+  return {
+    events: {},
+    requests: {
+      total: 0,
+      ok: 0,
+      client_error: 0,
+      server_error: 0,
+      ms_total: 0,
+      ms_count: 0,
+    },
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+async function recordDownloadClick(env: Env): Promise<void> {
+  const kv = env.DEMO_KV || env.DOWNLOAD_KV;
+  if (!kv) return;
+
+  const now = new Date();
+  const key = `demo:day:${now.toISOString().slice(0, 10)}`;
+  try {
+    const raw = await kv.get(key);
+    let day: DayStats;
+    try {
+      day = raw ? JSON.parse(raw) : emptyDay();
+    } catch {
+      day = emptyDay();
+    }
+    if (!day.events || typeof day.events !== 'object') {
+      day.events = {};
+    }
+    if (!day.requests || typeof day.requests !== 'object') {
+      day.requests = emptyDay().requests;
+    }
+    day.events.download_click = (Number(day.events.download_click) || 0) + 1;
+    day.updatedAt = now.toISOString();
+    await kv.put(key, JSON.stringify(day), {
+      expirationTtl: DAY_TTL_SECONDS,
+    });
+  } catch {
+    // Analytics must never block or fail the beacon response.
+  }
 }
 
 function getClientIp(request: Request): string {
@@ -93,15 +156,18 @@ export async function onRequestPost({ request, env, waitUntil }: {
   const userAgent = request.headers.get("User-Agent");
 
   waitUntil(
-    logToLogflare(env, {
-      platform,
-      component,
-      screenWidth: sw,
-      screenHeight: sh,
-      ip,
-      referer,
-      userAgent,
-    })
+    Promise.all([
+      logToLogflare(env, {
+        platform,
+        component,
+        screenWidth: sw,
+        screenHeight: sh,
+        ip,
+        referer,
+        userAgent,
+      }),
+      recordDownloadClick(env),
+    ]).then(() => undefined)
   );
 
   return new Response(null, {
