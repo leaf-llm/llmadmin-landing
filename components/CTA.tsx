@@ -6,6 +6,7 @@ import { Apple } from "@lobehub/icons";
 import { handleDownloadClick } from "@/utils/analytics";
 import { WINDOWS_STORE_URL } from "@/utils/downloadLinks";
 import MicrosoftStoreIcon from "@/components/MicrosoftStoreIcon";
+import DeployButtons from "@/components/DeployButtons";
 import { useDownloadToken } from "@/hooks/useDownloadToken";
 
 const DOWNLOADS: Record<string, { url: string; icon: React.ReactNode; label: string; version: string }> = {
@@ -71,6 +72,7 @@ export default function CTA() {
               立即下载 {download.label}
             </a>
             <span className="mt-2 text-xs text-[#5c5f5e] whitespace-nowrap">* {download.version}</span>
+            <DeployButtons align="center" className="mt-5" />
           </div>
         </div>
       </div>
