@@ -72,7 +72,7 @@ export default function CTA() {
               立即下载 {download.label}
             </a>
             <span className="mt-2 text-xs text-[#5c5f5e] whitespace-nowrap">* {download.version}</span>
-            <DeployButtons align="center" className="mt-5" />
+            <DeployButtons component="cta" align="center" className="mt-5" />
           </div>
         </div>
       </div>

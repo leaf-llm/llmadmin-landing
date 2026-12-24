@@ -1,10 +1,13 @@
 import { SiDocker, SiRender } from "react-icons/si";
 import { RENDER_DEPLOY_URL, SELF_HOSTED_URL } from "@/utils/downloadLinks";
+import { sendDeployBeacon } from "@/utils/analytics";
 
 export default function DeployButtons({
+  component,
   align = "start",
   className = "",
 }: {
+  component: "hero" | "cta";
   align?: "start" | "center";
   className?: string;
 }) {
@@ -23,6 +26,7 @@ export default function DeployButtons({
         rel="noopener noreferrer"
         className={linkClass}
         title="Deploy to Render"
+        onClick={() => sendDeployBeacon("render", component)}
       >
         <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#46E3B7] text-[#0b0b0b]">
           <SiRender size={12} />
@@ -37,6 +41,7 @@ export default function DeployButtons({
         target="_blank"
         rel="noopener noreferrer"
         className={linkClass}
+        onClick={() => sendDeployBeacon("selfhosted", component)}
       >
         <SiDocker size={15} />
         Self-hosted

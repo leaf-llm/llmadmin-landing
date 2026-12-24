@@ -49,7 +49,7 @@ export default function Hero({ versionBadge }: { versionBadge: string }) {
               <span className="mt-2 text-xs text-[#5c5f5e]">* Ubuntu 20.04+</span>
             </div>
             </div>
-            <DeployButtons />
+            <DeployButtons component="hero" />
           </div>
         </div>
         <div className="relative">
