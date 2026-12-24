@@ -22,8 +22,11 @@ export default function DeployButtons({
         target="_blank"
         rel="noopener noreferrer"
         className={linkClass}
+        title="Deploy to Render"
       >
-        <SiRender size={15} />
+        <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#46E3B7] text-[#0b0b0b]">
+          <SiRender size={12} />
+        </span>
         一键部署
       </a>
       <span className="text-[#72796e]/30" aria-hidden="true">
