@@ -1,30 +1,50 @@
 type Platform = "windows" | "macos" | "linux";
 type Component = "hero" | "cta";
+type DeployKind = "render" | "selfhosted";
+type ClickEventName =
+  | "download_click"
+  | "deploy_render_click"
+  | "deploy_selfhosted_click";
 
-interface DownloadBeaconPayload {
-  platform: Platform;
+interface ClickBeaconPayload {
+  event: ClickEventName;
+  platform: string;
   component: Component;
   sw: number;
   sh: number;
 }
 
-export function sendDownloadBeacon(platform: Platform, component: Component): void {
+function sendClickBeacon(payload: ClickBeaconPayload): void {
   if (typeof navigator === "undefined" || typeof navigator.sendBeacon !== "function") {
     return;
   }
 
   try {
-    const payload: DownloadBeaconPayload = {
-      platform,
-      component,
-      sw: screen.width,
-      sh: screen.height,
-    };
     const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
     navigator.sendBeacon("/api/beacon", blob);
   } catch {
-    // Silently fail — analytics must never block the download
+    // Silently fail — analytics must never block the user action
   }
+}
+
+export function sendDownloadBeacon(platform: Platform, component: Component): void {
+  sendClickBeacon({
+    event: "download_click",
+    platform,
+    component,
+    sw: typeof screen === "undefined" ? 0 : screen.width,
+    sh: typeof screen === "undefined" ? 0 : screen.height,
+  });
+}
+
+export function sendDeployBeacon(kind: DeployKind, component: Component): void {
+  sendClickBeacon({
+    event: kind === "render" ? "deploy_render_click" : "deploy_selfhosted_click",
+    platform: kind,
+    component,
+    sw: typeof screen === "undefined" ? 0 : screen.width,
+    sh: typeof screen === "undefined" ? 0 : screen.height,
+  });
 }
 
 export async function handleDownloadClick(

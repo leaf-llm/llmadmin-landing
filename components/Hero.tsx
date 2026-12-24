@@ -5,6 +5,7 @@ import { FaUbuntu } from 'react-icons/fa';
 import { handleDownloadClick } from '@/utils/analytics';
 import { WINDOWS_STORE_URL } from '@/utils/downloadLinks';
 import MicrosoftStoreIcon from '@/components/MicrosoftStoreIcon';
+import DeployButtons from '@/components/DeployButtons';
 import { useDownloadToken } from '@/hooks/useDownloadToken';
 
 export default function Hero({ versionBadge }: { versionBadge: string }) {
@@ -24,7 +25,8 @@ export default function Hero({ versionBadge }: { versionBadge: string }) {
           <p className="text-xl text-[#5c5f5e] leading-relaxed max-w-xl">
             专为主流 AI 供应商而生，完全本地化。通过精确缓存节省用量，调度、切换、守护每一次请求。
           </p>
-          <div className="flex flex-row flex-nowrap gap-4 pt-4">
+          <div className="space-y-5 pt-4">
+            <div className="flex flex-row flex-nowrap gap-4">
             <div className="flex-1 flex flex-col items-center">
               <a href={WINDOWS_STORE_URL} onClick={(e) => handleDownloadClick(e, "windows", "hero", ensureToken)} className="w-full flex items-center justify-center gap-2 bg-[#2d5a27] text-white px-4 py-3 rounded-xl hover:bg-[#154212] hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-lg text-sm font-medium cursor-pointer">
                 <MicrosoftStoreIcon size={20} />
@@ -46,6 +48,8 @@ export default function Hero({ versionBadge }: { versionBadge: string }) {
               </a>
               <span className="mt-2 text-xs text-[#5c5f5e]">* Ubuntu 20.04+</span>
             </div>
+            </div>
+            <DeployButtons component="hero" />
           </div>
         </div>
         <div className="relative">

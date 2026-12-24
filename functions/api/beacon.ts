@@ -8,6 +8,12 @@ interface Env {
 
 const DAY_TTL_SECONDS = 60 * 60 * 24 * 400;
 
+const ALLOWED_EVENTS = new Set([
+  "download_click",
+  "deploy_render_click",
+  "deploy_selfhosted_click",
+]);
+
 type DayStats = {
   events: Record<string, number>;
   requests: {
@@ -36,7 +42,7 @@ function emptyDay(): DayStats {
   };
 }
 
-async function recordDownloadClick(env: Env): Promise<void> {
+async function recordClickEvent(env: Env, eventName: string): Promise<void> {
   const kv = env.DEMO_KV || env.DOWNLOAD_KV;
   if (!kv) return;
 
@@ -56,7 +62,7 @@ async function recordDownloadClick(env: Env): Promise<void> {
     if (!day.requests || typeof day.requests !== 'object') {
       day.requests = emptyDay().requests;
     }
-    day.events.download_click = (Number(day.events.download_click) || 0) + 1;
+    day.events[eventName] = (Number(day.events[eventName]) || 0) + 1;
     day.updatedAt = now.toISOString();
     await kv.put(key, JSON.stringify(day), {
       expirationTtl: DAY_TTL_SECONDS,
@@ -85,6 +91,7 @@ function getClientIp(request: Request): string {
 async function logToLogflare(
   env: Env,
   data: {
+    eventName: string;
     platform: string;
     component: string;
     screenWidth: number;
@@ -102,8 +109,9 @@ async function logToLogflare(
   }
 
   const logEntry = {
-    message: "download_click",
+    message: data.eventName,
     metadata: {
+      event: data.eventName,
       platform: data.platform,
       component: data.component,
       screenWidth: data.screenWidth,
@@ -146,6 +154,10 @@ export async function onRequestPost({ request, env, waitUntil }: {
   const component = typeof body.component === "string" ? body.component : "";
   const sw = typeof body.sw === "number" ? body.sw : 0;
   const sh = typeof body.sh === "number" ? body.sh : 0;
+  const eventName =
+    typeof body.event === "string" && ALLOWED_EVENTS.has(body.event)
+      ? body.event
+      : "download_click";
 
   if (!platform || !component) {
     return new Response("Missing required fields", { status: 400 });
@@ -158,6 +170,7 @@ export async function onRequestPost({ request, env, waitUntil }: {
   waitUntil(
     Promise.all([
       logToLogflare(env, {
+        eventName,
         platform,
         component,
         screenWidth: sw,
@@ -166,7 +179,7 @@ export async function onRequestPost({ request, env, waitUntil }: {
         referer,
         userAgent,
       }),
-      recordDownloadClick(env),
+      recordClickEvent(env, eventName),
     ]).then(() => undefined)
   );
 
